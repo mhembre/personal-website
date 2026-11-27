@@ -61,6 +61,19 @@ button:focus-visible {
     color: white;
 }
 
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .container {
     width: min(var(--max-width), calc(100% - 64px));
     margin-inline: auto;
@@ -250,6 +263,18 @@ h2 > span {
 
 .button-primary:hover {
     background: #2d6289;
+}
+
+.button-primary::after,
+.text-link[href^="https://"]::after,
+.arrow-link::after,
+.experience-main a[target="_blank"]::after {
+    content: "↗";
+    display: inline-block;
+    margin-left: 7px;
+    color: var(--blue-light);
+    font-size: 0.9em;
+    line-height: 1;
 }
 
 .text-link {
@@ -526,13 +551,6 @@ h2 > span {
     color: var(--blue-light);
 }
 
-
-.experience-main > .organization-link {
-    margin-top: 12px;
-    font-size: 0.8rem;
-    font-weight: 600;
-}
-
 .credentials-section {
     padding-block: 112px 112px;
 }
@@ -630,6 +648,14 @@ h2 > span {
 }
 
 @media (max-width: 680px) {
+    .button-primary::after,
+    .text-link[href^="https://"]::after,
+    .arrow-link::after,
+    .experience-main a[target="_blank"]::after {
+        display: none;
+        content: none;
+    }
+
     .container {
         width: min(100% - 40px, var(--max-width));
     }
@@ -640,9 +666,17 @@ h2 > span {
 
     .menu-toggle {
         display: flex;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
         flex-direction: column;
         gap: 6px;
-        padding: 10px;
+        padding: 0;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
     }
 
     .menu-toggle span:not(.sr-only) {
